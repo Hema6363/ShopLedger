@@ -1,0 +1,15 @@
+{
+  "nextOrderId": 1001,
+  "nextSettlementId": 501,
+  "products": [
+    {"id":1,"sku":"DEMO-001","name":"Basmati Rice 5kg","category":"Staples","unit":"bag","hsn":"1006","price":640,"stock":40,"reserved":0},
+    {"id":2,"sku":"DEMO-002","name":"Cow Ghee 500ml","category":"Dairy","unit":"jar","hsn":"0405","price":420,"stock":30,"reserved":0},
+    {"id":3,"sku":"DEMO-003","name":"Assam Tea 1kg","category":"Beverages","unit":"pack","hsn":"0902","price":380,"stock":50,"reserved":0}
+  ],
+  "customers": [
+    {"id":1,"name":"Meera Demo","phone":"","type":"Retail","gstin":"","creditLimit":5000,"openingBalance":0,"totalBilled":2432.01,"totalSettled":1200,"balance":1232.01}
+  ],
+  "orders": [],
+  "settlements": [],
+  "auditLog": []
+}

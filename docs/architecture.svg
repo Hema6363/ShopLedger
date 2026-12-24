@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs>
+<marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#35639a"/></marker>
+</defs>
+<rect width="1200" height="800" fill="#f5f7fb"/>
+<g font-family="sans-serif" font-size="15" fill="#18283d">
+<text x="32" y="42" font-size="27" font-weight="bold">ShopLedger architecture</text>
+<text x="32" y="68" fill="#495d76">POS checkout and printable invoice</text>
+<rect x="32" y="100" width="240" height="92" rx="12" fill="#dceafd" stroke="#7195c1"/>
+<text x="48" y="128" font-weight="bold">Browser · public/</text>
+<text x="48" y="151">index.html · js/app.js</text>
+<text x="48" y="173">css/style.css</text>
+<rect x="348" y="100" width="250" height="92" rx="12" fill="#dceafd" stroke="#7195c1"/>
+<text x="364" y="128" font-weight="bold">server.js</text>
+<text x="364" y="151">Express, static UI, /api</text>
+<text x="364" y="173">GET /orders/:id/invoice</text>
+<rect x="704" y="100" width="215" height="92" rx="12" fill="#e4eaf2" stroke="#90a2b7"/>
+<text x="720" y="128" font-weight="bold">config.js</text>
+<text x="720" y="151">Shop, GST slabs,</text>
+<text x="720" y="173">coupons, inventory</text>
+<rect x="32" y="238" width="268" height="250" rx="12" fill="#fff" stroke="#90a2b7"/>
+<text x="48" y="266" font-weight="bold">routes/ · /api</text>
+<rect x="46" y="278" width="240" height="44" rx="6" fill="#dceafd"/>
+<text x="56" y="297" font-weight="bold">orders.js</text>
+<text x="56" y="314" font-size="13">POST /orders</text>
+<text x="48" y="347">products.js</text>
+<text x="48" y="378">customers.js</text>
+<text x="48" y="409">reports.js</text>
+<text x="48" y="434" font-size="13">Includes pricing preview</text>
+<rect x="348" y="238" width="332" height="394" rx="12" fill="#fff" stroke="#90a2b7"/>
+<text x="364" y="266" font-weight="bold">lib/ · application logic</text>
+<g font-size="15">
+<text x="364" y="295">inventory.js · check / reserve</text>
+<text x="364" y="323">pricing.js · computeTotals</text>
+<text x="364" y="351">coupons.js · validate / discount</text>
+<text x="364" y="379">tax.js · getRateForItem</text>
+<text x="364" y="407">ledger.js · chargeOrderToKhata</text>
+<text x="364" y="435">orders.js · add / get / cancel</text>
+<text x="364" y="463">store.js · read / write</text>
+<text x="364" y="491">dates.js · today</text>
+<text x="364" y="519">reports.js · reconciliation</text>
+</g>
+<rect x="360" y="538" width="308" height="76" rx="8" fill="#fce3c5" stroke="#c47b29"/>
+<text x="372" y="563" font-weight="bold">invoice.js</text>
+<text x="372" y="585" font-size="13">computeInvoiceFigures / render</text>
+<text x="372" y="602" font-size="13">Recalculates printable figures</text>
+<rect x="756" y="268" width="294" height="112" rx="12" fill="#e4eaf2" stroke="#90a2b7"/>
+<text x="772" y="296" font-weight="bold">data/db.json</text>
+<text x="772" y="320">Products, orders, customers,</text>
+<text x="772" y="342">settlements, audit log, IDs</text>
+<text x="772" y="363" font-size="13">Whole-file read / write</text>
+<g fill="none" stroke="#35639a" stroke-width="2" marker-end="url(#arrow)">
+<path d="M272 144 H348"/>
+<path d="M473 192 V214 H166 V238"/>
+<path d="M300 300 H348"/>
+<path d="M680 462 H720 V324 H756"/>
+<path d="M598 144 H704"/>
+<path d="M598 180 H690 V574 H680" stroke-dasharray="5 4"/>
+</g>
+<g fill="#24558b" font-size="13" font-weight="bold">
+<text x="285" y="134">1</text>
+<text x="176" y="209">2 · POST /api/orders</text>
+<text x="307" y="289">3</text>
+<text x="725" y="445">4</text>
+<text x="696" y="551">5</text>
+</g>
+<rect x="32" y="660" width="1136" height="108" rx="12" fill="#fff" stroke="#90a2b7"/>
+<text x="48" y="684" font-weight="bold">Order flow</text>
+<text x="48" y="707" font-size="14">1 Browser submits  ·  2 Server dispatches  ·  3 Route checks stock and coupon, computes totals and charges Khata if selected</text>
+<text x="48" y="729" font-size="14">4 Route reserves stock, adds order and audit, writes JSON  ·  5 Invoice GET reads order and renders HTML</text>
+<rect x="48" y="742" width="16" height="14" rx="3" fill="#fce3c5" stroke="#c47b29"/>
+<text x="72" y="754" font-size="13">Ticket module</text>
+<path d="M210 749 H240" stroke="#35639a" stroke-width="2"/>
+<text x="250" y="754" font-size="13">Request / call / storage path; dashed line is invoice path</text>
+</g>
+</svg>
